@@ -1,0 +1,6 @@
+{
+  "name": "日常隨手拍｜電影劇照與 IG 廢文靈感生成器",
+  "description": "隨手拍一張平凡照片，1 秒解鎖三種極端靈魂（王家衛文青風、Threads流量密碼風、一本正經冷知識風）。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
