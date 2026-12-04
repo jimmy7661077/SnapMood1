@@ -56,8 +56,7 @@ async function startServer() {
 6. 【🌸 溫馨長輩早安圖風】(elderMorning)：無論多厭世都強行轉化為正面人生哲理，附上關心身體健康與多喝水的叮嚀。搭配 🌞、☕、🌺、🙏。
 `;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash-lite',
+      const requestConfig = {
         contents: { parts: [imagePart, { text: promptText }] },
         config: {
           responseMimeType: 'application/json',
@@ -87,7 +86,22 @@ async function startServer() {
             ]
           }
         },
-      });
+      };
+
+      let response;
+      try {
+        response = await ai.models.generateContent({
+          model: 'gemini-3.5-flash-lite',
+          ...requestConfig,
+        });
+      } catch (primaryError: any) {
+        // 若主模型遇到 503 流量高峰或暫時無法使用，自動切換至備援模型
+        console.warn('Primary model busy, switching to fallback model...', primaryError?.status);
+        response = await ai.models.generateContent({
+          model: 'gemini-2.5-flash',
+          ...requestConfig,
+        });
+      }
 
       const text = response.text;
       if (!text) {
